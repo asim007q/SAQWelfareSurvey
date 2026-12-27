@@ -515,124 +515,110 @@
 
         /* Print Specific Adjustments */
         @media print {
+            @page { size: A4 landscape; margin: 0; }
+
             html, body {
                 margin: 0 !important;
                 padding: 0 !important;
-                background-color: #fff;
-                /* Crucial: prevents the body from generating extra scroll/pages */
                 width: 297mm !important;
-                height: 210mm !important;
+                background: #fff !important;
             }
-            @page {
-                size: A4 landscape;
-                margin: 0;
-            }
+
             .page {
                 margin: 0 !important;
-                box-shadow: none;
+                box-shadow: none !important;
                 width: 297mm !important;
-                height: 210mm !important; /* Strictly lock to A4 height */
+                height: 210mm !important;
+                min-height: 210mm !important;
                 padding: 10mm 12mm !important;
                 box-sizing: border-box !important;
                 page-break-after: always !important;
+                break-after: page !important;
                 page-break-inside: avoid !important;
-                overflow: hidden !important; /* Force clip anything that tries to spill over */
-            }
-            
-            /* Stop a blank page from generating after the very last page */
-            .page:last-of-type {
-                page-break-after: auto !important;
+                break-inside: avoid !important;
+                overflow: hidden !important;
             }
 
-            .form-control, .religion-select, .select-wrapper-dropdown:not(.table-cell-center select) {
+            .page:last-of-type {
+                page-break-after: auto !important;
+                break-after: auto !important;
+            }
+
+            .no-print, button, #passwordOverlay {
+                display: none !important;
+                visibility: hidden !important;
+            }
+
+            .form-control, .religion-select,
+            .select-wrapper-dropdown:not(.table-cell-center select) {
                 border-bottom: 1px solid #555 !important;
             }
 
-            .form-control.no-underline-print,
-            .religion-select.no-underline-print,
-            .select-wrapper-dropdown.no-underline-print,
-            input.no-underline-print,
-            select.no-underline-print,
-            .custom-specify-box.no-underline-print,
-            .table-cell-center select,
-            .table-cell-center input {
+            .form-control.no-underline-print, .religion-select.no-underline-print,
+            .select-wrapper-dropdown.no-underline-print, input.no-underline-print,
+            select.no-underline-print, .custom-specify-box.no-underline-print,
+            .table-cell-center select, .table-cell-center input {
                 border: none !important;
-                border-bottom: none !important;
                 background: transparent !important;
             }
 
-            .section-title, .form-title, th, .doc-list-header {
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
+            .section-title, .form-title, th, .doc-list-header, .highlighted-row-accent {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
+
             .section-title { background-color: var(--accent-color) !important; }
-            th, .doc-list-header { background-color: var(--secondary-color) !important; color: #fff !important; }
-            .form-title { background-color: var(--primary-color) !important; color: #fff !important; }
-            
+            th, .doc-list-header {
+                background-color: var(--secondary-color) !important;
+                color: #fff !important;
+            }
+            .form-title {
+                background-color: var(--primary-color) !important;
+                color: #fff !important;
+            }
+
             input[type="date"]::-webkit-calendar-picker-indicator {
-                display: none;
+                display: none !important;
                 -webkit-appearance: none;
             }
-            
-            .textarea-box { border: 1px solid #bbb; background: transparent; }
-            
-            input[type="text"]:not(.no-underline-print), 
-            input[type="number"], 
-            input[type="date"], 
-            .cell-textarea {
-                border: none;
+
+            .textarea-box {
+                border: 1px solid #bbb !important;
+                background: transparent !important;
             }
-            
-            select {
+
+            input[type="text"]:not(.no-underline-print), input[type="number"],
+            input[type="date"], .cell-textarea {
+                border: none !important;
+            }
+
+            select, .select-wrapper-dropdown, .religion-select {
                 -webkit-appearance: none !important;
                 -moz-appearance: none !important;
                 appearance: none !important;
+                background: transparent !important;
+                border: none !important;
+                padding: 0 !important;
             }
 
+            select option { color: #000 !important; }
             .stacked-cell-input .id-row { border-top: 1px solid #777 !important; }
+
             .photo-box {
                 border: 1px dashed #555 !important;
                 width: 35mm !important;
                 height: 45mm !important;
             }
+
             .back-to-select-btn { display: none !important; }
-            input::placeholder, textarea::placeholder { color: transparent; }
+            input::placeholder, textarea::placeholder { color: transparent !important; }
             .family-member-row { display: none !important; }
             .family-member-row.is-active { display: table-row !important; }
-            }
-            .highlighted-row-accent {
-                background-color: var(--accent-color) !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
+
             .negative-value-highlight, .negative-value-highlight input {
                 color: #b71c1c !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            button {
-            display: none !important;
-            .no-print {
-                        display: none !important;
-                        visibility: hidden !important;
-            }
-            body {
-            margin: 0;
-            padding: 0;
-            /* Remove the default arrow from all dropdowns */
-    select, 
-    .select-wrapper-dropdown, 
-    .religion-select {
-        -webkit-appearance: none !important;
-        -moz-appearance: none !important;
-        appearance: none !important;
-        background: transparent !important;
-        border: none !important;
-        padding: 0 !important;
-    }
-
-    /* Ensure the text is visible even if the dropdown styling is removed */
-    select option {
-        color: black !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
         }
     </style>
@@ -671,6 +657,15 @@
         cursor: pointer; 
         font-weight: bold;
     ">Print to PDF</button>
+    <button onclick="validateAndPrint('pdf')" style="
+        padding: 10px 20px;
+        background-color: #055160;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+    ">Save / Share PDF</button>
 </div>
 </div>
     <div class="page">
@@ -1514,7 +1509,76 @@ function resetForm() {
             recalculateMakatibSummary();
         document.getElementById('survey-date').value = `${yyyy}-${mm}-${dd}`;
         }
-        function validateAndPrint() {
+        async function exportCurrentFormToPDF(fileName) {
+            const pages = Array.from(document.querySelectorAll('.page'));
+            if (!pages.length) {
+                alert('The form pages could not be found.');
+                return;
+            }
+            if (typeof window.html2canvas !== 'function' || !window.jspdf || !window.jspdf.jsPDF) {
+                alert('PDF tools could not be loaded. Please check your internet connection and try again.');
+                return;
+            }
+
+            // Open a viewer tab synchronously from the button tap for iOS fallback.
+            const pdfWindow = window.open('about:blank', '_blank');
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+
+            try {
+                for (let i = 0; i < pages.length; i++) {
+                    const canvas = await window.html2canvas(pages[i], {
+                        scale: 2,
+                        backgroundColor: '#ffffff',
+                        useCORS: true,
+                        logging: false,
+                        windowWidth: Math.max(pages[i].scrollWidth, 1122),
+                        onclone: clonedDocument => {
+                            clonedDocument.querySelectorAll('.no-print, button, #passwordOverlay')
+                                .forEach(element => { element.style.display = 'none'; });
+                        }
+                    });
+                    const imageData = canvas.toDataURL('image/jpeg', 0.96);
+                    if (i > 0) pdf.addPage('a4', 'landscape');
+                    pdf.addImage(imageData, 'JPEG', 0, 0, 297, 210, undefined, 'FAST');
+                }
+
+                const blob = pdf.output('blob');
+                const file = new File([blob], fileName + '.pdf', { type: 'application/pdf' });
+
+                if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({ files: [file], title: fileName });
+                        if (pdfWindow && !pdfWindow.closed) pdfWindow.close();
+                        return;
+                    } catch (shareError) {
+                        if (shareError && shareError.name === 'AbortError') {
+                            if (pdfWindow && !pdfWindow.closed) pdfWindow.close();
+                            return;
+                        }
+                    }
+                }
+
+                const pdfUrl = URL.createObjectURL(blob);
+                if (pdfWindow && !pdfWindow.closed) {
+                    pdfWindow.location.href = pdfUrl;
+                } else {
+                    const link = document.createElement('a');
+                    link.href = pdfUrl;
+                    link.download = fileName + '.pdf';
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                }
+                window.setTimeout(() => URL.revokeObjectURL(pdfUrl), 120000);
+            } catch (error) {
+                if (pdfWindow && !pdfWindow.closed) pdfWindow.close();
+                console.error('PDF export failed:', error);
+                alert('Unable to create the PDF. Please try opening the survey in Safari and use Print to PDF.');
+            }
+        }
+
+        function validateAndPrint(outputMode = 'print') {
             // 1. Validate Survey Date
             if (!document.getElementById('survey-date').value) {
                 alert("Please select a Survey Date.");
@@ -1624,62 +1688,47 @@ function resetForm() {
                 return;
             }
 
-            // 12. Validate Active Family Members Aadhar Numbers (Format: XXXX-XXXX-XXXX)
+            // 12. Include populated family rows before validating and exporting.
+            document.querySelectorAll('.family-member-row').forEach(row => {
+                const hasValue = Array.from(row.querySelectorAll('input, select, textarea'))
+                    .some(field => String(field.value || '').trim() !== '');
+                if (hasValue) row.classList.add('is-active');
+            });
+
+            // 13. Validate Aadhaar numbers in all active family rows.
             const activeFamilyRows = document.querySelectorAll('.family-member-row.is-active');
             for (let i = 0; i < activeFamilyRows.length; i++) {
                 const familyAadharInput = activeFamilyRows[i].querySelector('.family-aadhar-input');
                 if (familyAadharInput) {
                     const familyAadharValue = familyAadharInput.value.trim();
-                    // Validate format only if they started typing something
-                    if (familyAadharValue.length > 0) {
-                        if (!/^\d{4}-\d{4}-\d{4}$/.test(familyAadharValue)) {
-                            alert(`Invalid format in Family Member Row ${i + 1}: Aadhar number must be in the format XXXX-XXXX-XXXX.`);
-                            return;
-            // 13. Force all rows with content to be active before printing
-    const rows = document.querySelectorAll('.family-member-row');
-    rows.forEach(row => {
-        // Check if any input/select in this row has a value
-        const inputs = row.querySelectorAll('input, select');
-        let hasValue = false;
-        inputs.forEach(input => {
-            if (input.value.trim() !== "") hasValue = true;
-        });
-
-        // Add the class required for printing visibility
-        if (hasValue) {
-            row.classList.add('is-active');
-        }
-    }); 
-                        }
+                    if (familyAadharValue && !/^\\d{4}-\\d{4}-\\d{4}$/.test(familyAadharValue)) {
+                        alert(`Invalid format in Family Member Row ${i + 1}: Aadhar number must be in the format XXXX-XXXX-XXXX.`);
+                        return;
                     }
                 }
             }
 
-            // If all required fields pass validation, trigger the print window
-            // --- NEW CODE: Dynamic PDF File Naming ---
-            
-            // 1. Save original title
-            const originalTitle = document.title; 
-            
-            // 2. Get the Village name
-            // If they selected "Other", use the custom text box value
-            let villageName = document.getElementById('village-selector').value;
-            if (villageName === 'Other') {
-                villageName = document.getElementById('village-custom').value.trim() || 'OtherVillage';
+            // Use village and last four Aadhaar digits for the suggested PDF filename.
+            const villageValue = document.getElementById('village-selector').value;
+            const villageName = villageValue === 'Other'
+                ? (document.getElementById('village-custom').value.trim() || 'OtherVillage')
+                : villageValue;
+            const last4Digits = document.getElementById('basic-beneficiary-id').value.trim().slice(-4);
+            const fileName = (villageName + '-' + last4Digits)
+                .replace(/[^a-z0-9_-]+/gi, '-')
+                .replace(/^-+|-+$/g, '') || 'Welfare-Requisition';
+
+            if (outputMode === 'pdf') {
+                exportCurrentFormToPDF(fileName);
+                return;
             }
-            
-            // 3. Get the last 4 digits of the ID
-            const aadharValue = document.getElementById('basic-beneficiary-id').value.trim();
-            const last4Digits = aadharValue.slice(-4);
-            
-            // 4. Set the new title (This becomes the default filename when printing)
-            document.title = villageName + "-" + last4Digits;
 
-            // 5. Trigger the print dialogue (the browser reads the new title here)
+            const originalTitle = document.title;
+            document.title = fileName;
             window.print();
-
-            // 6. Instantly restore the original title for the live web page
-            document.title = originalTitle;
+            window.addEventListener('afterprint', () => {
+                document.title = originalTitle;
+            }, { once: true });
         }
     (function() {
         // Set your password here
@@ -1719,5 +1768,8 @@ function resetForm() {
         });
     })();
     </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+
 </body>
 </html>
